@@ -1,0 +1,149 @@
+---
+title: "multiDOE experiments"
+author: "Tedoiler"
+date: "May 2025"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+# install.packages("knitr")
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+## 1 Background
+
+This document recreates the 21-run DoE1 split-plot design described in
+Otava & Mylona (2024) and evaluates it with the six standard criteria provided by the multiDoE package (I, Id, D, Ds, A, As).
+Factor A is the whole-plot (week) factor; B, C, D are subplot factors.
+We assume the variance-component ratio $\eta = 1$ as in the paper.
+
+## 2 Load (or install) multiDoE
+```{r}
+# Install once, then comment out:
+# install.packages("multiDoE")
+
+library(multiDoE)   # ≥ 0.9.4, CRAN April 2025
+```
+
+
+## 3 Declare the multi-stratum structure
+
+```{r}
+facts      <- list(1, 2:4)      # A in stratum 1; B,C,D in stratum 2
+units      <- list(7, 3)        # 7 whole plots × 3 sub-plots  = 21 runs
+levels     <- 3                 # three coded levels (−1,0,+1) for every factor
+etas       <- list(1)           # variance ratio η = 1
+criteria   <- c("I", "Id", "D", "Ds", "A", "As")
+model.type <- "quadratic"
+
+ms <- MSOpt(facts, units, levels, etas, criteria, model.type)
+```
+
+## 4 Enter the exact 21-run design matrix (DoE1)
+
+```{r}
+DoE1 <- matrix(
+  c(  1,  0, -1,  1,
+      1, -1,  1, -1,
+      1,  1,  0,  0,
+      1,  1, -1, -1,
+      1, -1,  0,  1,
+      1,  0,  1,  0,
+      0, -1, -1, -1,
+      0, -1,  1,  1,
+      0,  1, -1,  1,
+     -1,  1, -1, -1,
+     -1, -1,  1, -1,
+     -1,  1,  1,  1,
+      1, -1, -1,  0,
+      1,  1,  1,  1,
+      1,  0,  0, -1,
+     -1,  1,  1,  1,
+     -1, -1,  1, -1,
+     -1, -1, -1,  1,
+      0, -1,  1,  1,
+      0,  1,  1, -1,
+      0, -1, -1, -1),
+  ncol = 4, byrow = TRUE,
+  dimnames = list(NULL, c("A", "B", "C", "D"))
+)
+head(DoE1)
+```
+
+## 5 Score the design
+
+```{r}
+Score(ms, DoE1)
+```
+
+Interpretation
+
+Smaller values are better for all six criteria.
+
+## 6 Search for alternative Pareto-optimal designs
+
+```{r}
+set.seed(123)
+
+# Parameter combo recommended by Sambo et al. (2014):
+# With RestInit = 2, the Archive size becomes
+# iters * (Restarts - nCrit * (RestInit - 1)) = 30 * (60 - 6 * 1) = 30 * 54
+
+nCrit <- length(criteria)   # = 6 here
+Restarts <- nCrit * 10      # 60
+RestInit <- 2               # 2 single-objective iterations per criterion
+
+pf <- runTPLS(facts, units, criteria, model.type,
+              iters      = 30,       # 30 MS-TPLS iterations
+              "Restarts", Restarts, # 60
+              "RestInit", RestInit, # 2
+              "Levels",   levels,
+              "Etas",     etas,
+              "RngSeed",  123)
+
+# 3-D Pareto plot for D, I, A
+plotPareto(pf$megaAR, "D", "I", "A")
+
+# Utopia-point compromise design
+best <- optMultiCrit(pf$megaAR)
+best$solution
+```
+
+
+```{r}
+## ----  compute & compare  ---------------------------------
+paperScore <- Score(ms, DoE1)
+best.mat <- as.matrix(dplyr::mutate_all(best$solution, as.numeric))
+mineScore  <- Score(ms, best.mat)
+
+comp <- rbind(
+  "Otava & Mylona (2024)" = paperScore,
+  "Our compromise design" = mineScore
+)
+
+knitr::kable(comp, digits = 4,
+             caption = "Six-criterion scores (smaller = better)")
+
+```
+
+```{r}
+eff <- sweep(paperScore, 2, mineScore, "/")  # >1 means ours is better
+knitr::kable(eff, digits = 2,
+             caption = "Efficiency ratios (paper ÷ ours)")
+
+```
+
+## Session info
+
+```{r}
+sessionInfo()
+```
+
+
+## References
+
+- Borrotti, M. (2016) A multi-objective coordinate-exchange two-phase local search algorithm for multi-stratum experiments.
+- Borrotti, M. (2023) Multi-objective optimisation of split-plot designs.
+- Otava, J. & Mylona, K. (2024) Split-plot experiments with replicated runs in pharmaceutical synthesis.

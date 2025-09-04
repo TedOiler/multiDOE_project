@@ -1,0 +1,183 @@
+---
+title: "Utopia Topsis Comparisson"
+author: "Tedoiler"
+date: "2025-09-04"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+### We reconstruct the Otava (2024) split-plot example and use multiDoE to:
+1. generate a Pareto front across six criteria (I, Id, D, Ds, A, As),
+2. select two “6-symmetrical” designs via Utopia and TOPSIS, and
+3. compare all designs (the six single-criterion optima + the two 6-sym designs) across all six criteria in one table (lower = better).
+```{r}
+# install.packages("multiDoE", "dplyr", "tidyr", "knitr")
+#### multiDoE – Otava (2024) split-plot reconstruction and comparison
+# Packages
+suppressPackageStartupMessages({
+  library(multiDoE)
+  library(dplyr)
+  library(tidyr)
+  library(knitr)
+})
+```
+
+### Define the split-plot problem (Otava-like structure)
+- Strata: 1 whole-plot factor (A), 3 subplot factors (B, C, D).
+- Units: 7 whole plots × 3 subplots = 21 runs.
+- Levels: three-level coding {-1, 0, 1}.
+- Variance ratio: η = 1 (change if we have prior knowledge).
+- Model: “quadratic”.
+- Criteria: the six common ones used in the paper; all are minimized (lower = better).
+```{r}
+# ---- Problem setup (Otava-like structure) ----
+set.seed(20240904)
+
+# One whole-plot factor (A), three subplot factors (B, C, D)
+facts    <- list(1, 2:4)        # stratum 1: factor 1 (A); stratum 2: factors 2:4 (B,C,D)
+units    <- list(7, 3)          # 7 whole plots (weeks), 3 subplots per whole plot → 21 runs
+levels   <- 3                   # {-1, 0, 1}
+etas     <- list(1)             # variance ratio(s), e.g., η = 1; adjust if you have a prior
+criteria <- c("I","Id","D","Ds","A","As")
+model    <- "quadratic"
+```
+
+
+### Build the Pareto front across the six criteria
+We run a TPLS search:
+- `iters`: more iterations → denser Pareto set.
+- `restarts`: more local restarts inside each iteration → better exploration.
+```{r}
+# ---- Build Pareto front over six criteria (may take a few seconds) ----
+# iters    <- 15                  # increase for a denser Pareto front
+iters    <- 15
+restarts <- 60                  # per-iteration internal restarts
+restInit <- 3                   # per-criterion initial iterations in step 1 (6 * 3 = 18; 60 - 18 = 42 >= 1)
+
+out <- runTPLS(
+    facts, units, criteria, model, iters,
+    "Levels", levels,
+    "Etas",   etas,
+    "Restarts", restarts,
+    "RestInit", restInit,
+    "RngSeed",  20240904
+)
+```
+### Pick the “6-symmetrical” designs and the single-criterion winners
+- Utopia: closest (Euclidean) to the per-criterion best values seen in the Pareto set.
+- TOPSIS: close to the ideal, far from the anti-ideal.
+- Single-criterion winners: best Pareto design for each criterion.
+```{r}
+pareto <- out$megaAR  # set of non-dominated designs (scores + matrices)
+
+# ---- Select designs from the Pareto front ----
+# 6-sym via Utopia (Euclidean distance to per-criterion minima observed during search)
+sel_utopia  <- optMultiCrit(pareto)         # list(solution, score)
+
+# 6-sym via TOPSIS (closeness to ideal, far from anti-ideal)
+sel_topsis <- tryCatch(
+  topsisOpt(pareto, w = rep(1/6, 6), p = 2),
+  error = function(e) { message("TOPSIS skipped: ", e$message); NULL }
+)
+
+# Best designs for each single criterion (pulled from the same Pareto front)
+sel_single  <- optSingleCrit(pareto)        # named list per-criterion
+names(sel_single) <- criteria               # ensure stable naming
+
+# ---- Score everything on the same footing (lower = better) ----
+ms_all   <- MSOpt(facts, units, levels, etas, criteria, model)
+
+score_vec <- function(sol_matrix) {
+  # Score() returns a data.frame with columns: criterion, score
+  Score(ms_all, sol_matrix)$score
+}
+```
+```{r}
+# ---- Helper: coerce any 'solution' to a numeric settings matrix ----
+to_settings <- function(sol) {
+  # If it's the wrapper list returned by optSingleCrit/optMultiCrit, descend
+  if (is.list(sol) && !is.data.frame(sol) && !is.matrix(sol)) {
+    if (!is.null(sol$solution)) return(to_settings(sol$solution))
+    if (!is.null(sol$settings)) return(to_settings(sol$settings))
+    # otherwise take the first element (common in megaAR$solutions-style lists)
+    return(to_settings(sol[[1]]))
+  }
+  # Data frame → matrix
+  if (is.data.frame(sol)) sol <- as.matrix(sol)
+  # Force numeric storage
+  if (is.matrix(sol)) {
+    storage.mode(sol) <- "numeric"
+    return(sol)
+  }
+  stop("Unsupported solution format fed to Score().")
+}
+```
+
+### Score everything on the same footing
+We compute all six criteria for each selected design using the same scoring object, so the table is apples-to-apples. All criteria are lower = better.
+Each row is a design and each column is a criterion. A “D-opt from Pareto” row should be best (lowest) in the D column, but we also show how it performs on the other five criteria.
+```{r}
+designs <- list(
+  `D-opt from Pareto`  = sel_single$D$solution,
+  `A-opt from Pareto`  = sel_single$A$solution,
+  `I-opt from Pareto`  = sel_single$I$solution,
+  `Id-opt from Pareto` = sel_single$Id$solution,
+  `Ds-opt from Pareto` = sel_single$Ds$solution,
+  `As-opt from Pareto` = sel_single$As$solution,
+  `6-sym (Utopia)`     = sel_utopia$solution
+  # `6-sym (TOPSIS)`     = sel_topsis$bestSol
+)
+
+ms_all <- MSOpt(facts, units, levels, etas, criteria, model)  # unchanged
+
+score_vec <- function(sol_like) {
+  M <- to_settings(sol_like)
+  Score(ms_all, M)$score
+}
+
+scores_mat <- t(vapply(designs, score_vec, numeric(length(criteria))))
+colnames(scores_mat) <- criteria
+
+res <- scores_mat |>
+  as.data.frame() |>
+  tibble::rownames_to_column(var = "Design")
+```
+### Make a readable comparison table (bold = column minimum)
+We format the minima (best values) in bold per column
+```{r table_summary}
+# ---- Pretty table: bold the minima per column (lower = better) ----
+res <- res[, c("Design", "D", "A", "I", "Id", "Ds", "As")]
+res_fmt <- res
+for (crit in criteria) {
+  mins <- res[[crit]] == min(res[[crit]], na.rm = TRUE)
+  res_fmt[[crit]] <- ifelse(mins,
+                            paste0("**", sprintf("%.4f", res[[crit]]), "**"),
+                            sprintf("%.4f", res[[crit]]))
+}
+
+knitr::kable(
+  res_fmt,
+  align   = c("l", rep("r", length(criteria))),
+  escape  = FALSE,
+  caption = "Six-criteria comparison of selected designs (lower = better). Rows: single-criterion optima from the Pareto front + 6-sym selections (Utopia, TOPSIS). Columns: the six criteria."
+)
+```
+
+
+### Actual design matrices (factor settings)
+This prints the coded levels (−1/0/+1) for any design we want to include in the appendix.
+```{r design_matrices}
+# ---- (Optional) Selected design matrices ----
+show_design <- function(sol, title) {
+  M <- to_settings(sol)                 # reuse your helper to coerce to numeric matrix
+  df <- as.data.frame(M)
+  names(df) <- c("A (whole-plot)", "B", "C", "D")
+  cat("\n\n### ", title, "\n", sep = "")
+  print(knitr::kable(df, align = "rrrr"))
+}
+
+show_design(designs[[1]], names(designs)[1])            # e.g., D-opt from Pareto
+show_design(designs[["6-sym (Utopia)"]], "6-sym (Utopia)")
+# (TOPSIS omitted because sel_topsis is NULL)
+```

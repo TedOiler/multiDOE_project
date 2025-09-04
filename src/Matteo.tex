@@ -1,0 +1,532 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Utopia Topsis Comparisson},
+  pdfauthor={Tedoiler},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Utopia Topsis Comparisson}
+\author{Tedoiler}
+\date{2025-09-04}
+
+\begin{document}
+\maketitle
+
+\subsubsection{We reconstruct the Otava (2024) split-plot example and
+use multiDoE
+to:}\label{we-reconstruct-the-otava-2024-split-plot-example-and-use-multidoe-to}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  generate a Pareto front across six criteria (I, Id, D, Ds, A, As),
+\item
+  select two ``6-symmetrical'' designs via Utopia and TOPSIS, and
+\item
+  compare all designs (the six single-criterion optima + the two 6-sym
+  designs) across all six criteria in one table (lower = better).
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# install.packages("multiDoE", "dplyr", "tidyr", "knitr")}
+\DocumentationTok{\#\#\#\# multiDoE – Otava (2024) split{-}plot reconstruction and comparison}
+\CommentTok{\# Packages}
+\FunctionTok{suppressPackageStartupMessages}\NormalTok{(\{}
+  \FunctionTok{library}\NormalTok{(multiDoE)}
+  \FunctionTok{library}\NormalTok{(dplyr)}
+  \FunctionTok{library}\NormalTok{(tidyr)}
+  \FunctionTok{library}\NormalTok{(knitr)}
+\NormalTok{\})}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Define the split-plot problem (Otava-like
+structure)}\label{define-the-split-plot-problem-otava-like-structure}
+
+\begin{itemize}
+\tightlist
+\item
+  Strata: 1 whole-plot factor (A), 3 subplot factors (B, C, D).
+\item
+  Units: 7 whole plots × 3 subplots = 21 runs.
+\item
+  Levels: three-level coding \{-1, 0, 1\}.
+\item
+  Variance ratio: η = 1 (change if we have prior knowledge).
+\item
+  Model: ``quadratic''.
+\item
+  Criteria: the six common ones used in the paper; all are minimized
+  (lower = better).
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} Problem setup (Otava{-}like structure) {-}{-}{-}{-}}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{20240904}\NormalTok{)}
+
+\CommentTok{\# One whole{-}plot factor (A), three subplot factors (B, C, D)}
+\NormalTok{facts    }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\SpecialCharTok{:}\DecValTok{4}\NormalTok{)        }\CommentTok{\# stratum 1: factor 1 (A); stratum 2: factors 2:4 (B,C,D)}
+\NormalTok{units    }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\DecValTok{7}\NormalTok{, }\DecValTok{3}\NormalTok{)          }\CommentTok{\# 7 whole plots (weeks), 3 subplots per whole plot → 21 runs}
+\NormalTok{levels   }\OtherTok{\textless{}{-}} \DecValTok{3}                   \CommentTok{\# \{{-}1, 0, 1\}}
+\NormalTok{etas     }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\DecValTok{1}\NormalTok{)             }\CommentTok{\# variance ratio(s), e.g., η = 1; adjust if you have a prior}
+\NormalTok{criteria }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"I"}\NormalTok{,}\StringTok{"Id"}\NormalTok{,}\StringTok{"D"}\NormalTok{,}\StringTok{"Ds"}\NormalTok{,}\StringTok{"A"}\NormalTok{,}\StringTok{"As"}\NormalTok{)}
+\NormalTok{model    }\OtherTok{\textless{}{-}} \StringTok{"quadratic"}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Build the Pareto front across the six
+criteria}\label{build-the-pareto-front-across-the-six-criteria}
+
+We run a TPLS search: - \texttt{iters}: more iterations → denser Pareto
+set. - \texttt{restarts}: more local restarts inside each iteration →
+better exploration.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} Build Pareto front over six criteria (may take a few seconds) {-}{-}{-}{-}}
+\CommentTok{\# iters    \textless{}{-} 15                  \# increase for a denser Pareto front}
+\NormalTok{iters    }\OtherTok{\textless{}{-}} \DecValTok{15}
+\NormalTok{restarts }\OtherTok{\textless{}{-}} \DecValTok{60}                  \CommentTok{\# per{-}iteration internal restarts}
+\NormalTok{restInit }\OtherTok{\textless{}{-}} \DecValTok{3}                   \CommentTok{\# per{-}criterion initial iterations in step 1 (6 * 3 = 18; 60 {-} 18 = 42 \textgreater{}= 1)}
+
+\NormalTok{out }\OtherTok{\textless{}{-}} \FunctionTok{runTPLS}\NormalTok{(}
+\NormalTok{    facts, units, criteria, model, iters,}
+    \StringTok{"Levels"}\NormalTok{, levels,}
+    \StringTok{"Etas"}\NormalTok{,   etas,}
+    \StringTok{"Restarts"}\NormalTok{, restarts,}
+    \StringTok{"RestInit"}\NormalTok{, restInit,}
+    \StringTok{"RngSeed"}\NormalTok{,  }\DecValTok{20240904}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1
+## [1] 2
+## [1] 3
+## [1] 4
+## [1] 5
+## [1] 6
+## [1] 7
+## [1] 8
+## [1] 9
+## [1] 10
+## [1] 11
+## [1] 12
+## [1] 13
+## [1] 14
+## [1] 15
+\end{verbatim}
+
+\subsubsection{Pick the ``6-symmetrical'' designs and the
+single-criterion
+winners}\label{pick-the-6-symmetrical-designs-and-the-single-criterion-winners}
+
+\begin{itemize}
+\tightlist
+\item
+  Utopia: closest (Euclidean) to the per-criterion best values seen in
+  the Pareto set.
+\item
+  TOPSIS: close to the ideal, far from the anti-ideal.
+\item
+  Single-criterion winners: best Pareto design for each criterion.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pareto }\OtherTok{\textless{}{-}}\NormalTok{ out}\SpecialCharTok{$}\NormalTok{megaAR  }\CommentTok{\# set of non{-}dominated designs (scores + matrices)}
+
+\CommentTok{\# {-}{-}{-}{-} Select designs from the Pareto front {-}{-}{-}{-}}
+\CommentTok{\# 6{-}sym via Utopia (Euclidean distance to per{-}criterion minima observed during search)}
+\NormalTok{sel\_utopia  }\OtherTok{\textless{}{-}} \FunctionTok{optMultiCrit}\NormalTok{(pareto)         }\CommentTok{\# list(solution, score)}
+
+\CommentTok{\# 6{-}sym via TOPSIS (closeness to ideal, far from anti{-}ideal)}
+\NormalTok{sel\_topsis }\OtherTok{\textless{}{-}} \FunctionTok{tryCatch}\NormalTok{(}
+  \FunctionTok{topsisOpt}\NormalTok{(pareto, }\AttributeTok{w =} \FunctionTok{rep}\NormalTok{(}\DecValTok{1}\SpecialCharTok{/}\DecValTok{6}\NormalTok{, }\DecValTok{6}\NormalTok{), }\AttributeTok{p =} \DecValTok{2}\NormalTok{),}
+  \AttributeTok{error =} \ControlFlowTok{function}\NormalTok{(e) \{ }\FunctionTok{message}\NormalTok{(}\StringTok{"TOPSIS skipped: "}\NormalTok{, e}\SpecialCharTok{$}\NormalTok{message); }\ConstantTok{NULL}\NormalTok{ \}}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## TOPSIS skipped: Weight vector invalid.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Best designs for each single criterion (pulled from the same Pareto front)}
+\NormalTok{sel\_single  }\OtherTok{\textless{}{-}} \FunctionTok{optSingleCrit}\NormalTok{(pareto)        }\CommentTok{\# named list per{-}criterion}
+\FunctionTok{names}\NormalTok{(sel\_single) }\OtherTok{\textless{}{-}}\NormalTok{ criteria               }\CommentTok{\# ensure stable naming}
+
+\CommentTok{\# {-}{-}{-}{-} Score everything on the same footing (lower = better) {-}{-}{-}{-}}
+\NormalTok{ms\_all   }\OtherTok{\textless{}{-}} \FunctionTok{MSOpt}\NormalTok{(facts, units, levels, etas, criteria, model)}
+
+\NormalTok{score\_vec }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sol\_matrix) \{}
+  \CommentTok{\# Score() returns a data.frame with columns: criterion, score}
+  \FunctionTok{Score}\NormalTok{(ms\_all, sol\_matrix)}\SpecialCharTok{$}\NormalTok{score}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} Helper: coerce any \textquotesingle{}solution\textquotesingle{} to a numeric settings matrix {-}{-}{-}{-}}
+\NormalTok{to\_settings }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sol) \{}
+  \CommentTok{\# If it\textquotesingle{}s the wrapper list returned by optSingleCrit/optMultiCrit, descend}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.list}\NormalTok{(sol) }\SpecialCharTok{\&\&} \SpecialCharTok{!}\FunctionTok{is.data.frame}\NormalTok{(sol) }\SpecialCharTok{\&\&} \SpecialCharTok{!}\FunctionTok{is.matrix}\NormalTok{(sol)) \{}
+    \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{is.null}\NormalTok{(sol}\SpecialCharTok{$}\NormalTok{solution)) }\FunctionTok{return}\NormalTok{(}\FunctionTok{to\_settings}\NormalTok{(sol}\SpecialCharTok{$}\NormalTok{solution))}
+    \ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{is.null}\NormalTok{(sol}\SpecialCharTok{$}\NormalTok{settings)) }\FunctionTok{return}\NormalTok{(}\FunctionTok{to\_settings}\NormalTok{(sol}\SpecialCharTok{$}\NormalTok{settings))}
+    \CommentTok{\# otherwise take the first element (common in megaAR$solutions{-}style lists)}
+    \FunctionTok{return}\NormalTok{(}\FunctionTok{to\_settings}\NormalTok{(sol[[}\DecValTok{1}\NormalTok{]]))}
+\NormalTok{  \}}
+  \CommentTok{\# Data frame → matrix}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.data.frame}\NormalTok{(sol)) sol }\OtherTok{\textless{}{-}} \FunctionTok{as.matrix}\NormalTok{(sol)}
+  \CommentTok{\# Force numeric storage}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.matrix}\NormalTok{(sol)) \{}
+    \FunctionTok{storage.mode}\NormalTok{(sol) }\OtherTok{\textless{}{-}} \StringTok{"numeric"}
+    \FunctionTok{return}\NormalTok{(sol)}
+\NormalTok{  \}}
+  \FunctionTok{stop}\NormalTok{(}\StringTok{"Unsupported solution format fed to Score()."}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Score everything on the same
+footing}\label{score-everything-on-the-same-footing}
+
+We compute all six criteria for each selected design using the same
+scoring object, so the table is apples-to-apples. All criteria are lower
+= better. Each row is a design and each column is a criterion. A ``D-opt
+from Pareto'' row should be best (lowest) in the D column, but we also
+show how it performs on the other five criteria.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{designs }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \StringTok{\textasciigrave{}}\AttributeTok{D{-}opt from Pareto}\StringTok{\textasciigrave{}}  \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{D}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{A{-}opt from Pareto}\StringTok{\textasciigrave{}}  \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{A}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{I{-}opt from Pareto}\StringTok{\textasciigrave{}}  \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{I}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{Id{-}opt from Pareto}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{Id}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{Ds{-}opt from Pareto}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{Ds}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{As{-}opt from Pareto}\StringTok{\textasciigrave{}} \OtherTok{=}\NormalTok{ sel\_single}\SpecialCharTok{$}\NormalTok{As}\SpecialCharTok{$}\NormalTok{solution,}
+  \StringTok{\textasciigrave{}}\AttributeTok{6{-}sym (Utopia)}\StringTok{\textasciigrave{}}     \OtherTok{=}\NormalTok{ sel\_utopia}\SpecialCharTok{$}\NormalTok{solution}
+  \CommentTok{\# \textasciigrave{}6{-}sym (TOPSIS)\textasciigrave{}     = sel\_topsis$bestSol}
+\NormalTok{)}
+
+\NormalTok{ms\_all }\OtherTok{\textless{}{-}} \FunctionTok{MSOpt}\NormalTok{(facts, units, levels, etas, criteria, model)  }\CommentTok{\# unchanged}
+
+\NormalTok{score\_vec }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sol\_like) \{}
+\NormalTok{  M }\OtherTok{\textless{}{-}} \FunctionTok{to\_settings}\NormalTok{(sol\_like)}
+  \FunctionTok{Score}\NormalTok{(ms\_all, M)}\SpecialCharTok{$}\NormalTok{score}
+\NormalTok{\}}
+
+\NormalTok{scores\_mat }\OtherTok{\textless{}{-}} \FunctionTok{t}\NormalTok{(}\FunctionTok{vapply}\NormalTok{(designs, score\_vec, }\FunctionTok{numeric}\NormalTok{(}\FunctionTok{length}\NormalTok{(criteria))))}
+\FunctionTok{colnames}\NormalTok{(scores\_mat) }\OtherTok{\textless{}{-}}\NormalTok{ criteria}
+
+\NormalTok{res }\OtherTok{\textless{}{-}}\NormalTok{ scores\_mat }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{as.data.frame}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+\NormalTok{  tibble}\SpecialCharTok{::}\FunctionTok{rownames\_to\_column}\NormalTok{(}\AttributeTok{var =} \StringTok{"Design"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Make a readable comparison table (bold = column
+minimum)}\label{make-a-readable-comparison-table-bold-column-minimum}
+
+We format the minima (best values) in bold per column
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} Pretty table: bold the minima per column (lower = better) {-}{-}{-}{-}}
+\NormalTok{res\_fmt }\OtherTok{\textless{}{-}}\NormalTok{ res}
+\ControlFlowTok{for}\NormalTok{ (crit }\ControlFlowTok{in}\NormalTok{ criteria) \{}
+\NormalTok{  mins }\OtherTok{\textless{}{-}}\NormalTok{ res[[crit]] }\SpecialCharTok{==} \FunctionTok{min}\NormalTok{(res[[crit]], }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  res\_fmt[[crit]] }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(mins,}
+                            \FunctionTok{paste0}\NormalTok{(}\StringTok{"**"}\NormalTok{, }\FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.4f"}\NormalTok{, res[[crit]]), }\StringTok{"**"}\NormalTok{),}
+                            \FunctionTok{sprintf}\NormalTok{(}\StringTok{"\%.4f"}\NormalTok{, res[[crit]]))}
+\NormalTok{\}}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  res\_fmt,}
+  \AttributeTok{align   =} \FunctionTok{c}\NormalTok{(}\StringTok{"l"}\NormalTok{, }\FunctionTok{rep}\NormalTok{(}\StringTok{"r"}\NormalTok{, }\FunctionTok{length}\NormalTok{(criteria))),}
+  \AttributeTok{escape  =} \ConstantTok{FALSE}\NormalTok{,}
+  \AttributeTok{caption =} \StringTok{"Six{-}criteria comparison of selected designs (lower = better). Rows: single{-}criterion optima from the Pareto front + 6{-}sym selections (Utopia, TOPSIS). Columns: the six criteria."}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2235}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1294}}@{}}
+\caption{Six-criteria comparison of selected designs (lower = better).
+Rows: single-criterion optima from the Pareto front + 6-sym selections
+(Utopia, TOPSIS). Columns: the six criteria.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+I
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+As
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Design
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+I
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+A
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+As
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D-opt from Pareto & 1.2518 & 0.7213 & \textbf{0.1482} & \textbf{0.1456}
+& 0.3803 & 0.1551 \\
+A-opt from Pareto & \textbf{0.7451} & \textbf{0.5738} & 0.1644 & 0.1627
+& \textbf{0.2535} & 0.1648 \\
+I-opt from Pareto & \textbf{0.7451} & \textbf{0.5738} & 0.1644 & 0.1627
+& \textbf{0.2535} & 0.1648 \\
+Id-opt from Pareto & \textbf{0.7451} & \textbf{0.5738} & 0.1644 & 0.1627
+& \textbf{0.2535} & 0.1648 \\
+Ds-opt from Pareto & 1.2518 & 0.7213 & \textbf{0.1482} & \textbf{0.1456}
+& 0.3803 & 0.1551 \\
+As-opt from Pareto & 1.0112 & 0.6603 & 0.1552 & 0.1529 & 0.3092 &
+\textbf{0.1518} \\
+6-sym (Utopia) & \textbf{0.7451} & \textbf{0.5738} & 0.1644 & 0.1627 &
+\textbf{0.2535} & 0.1648 \\
+\end{longtable}
+
+\subsubsection{Actual design matrices (factor
+settings)}\label{actual-design-matrices-factor-settings}
+
+This prints the coded levels (−1/0/+1) for any design we want to include
+in the appendix.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-}{-} (Optional) Selected design matrices {-}{-}{-}{-}}
+\NormalTok{show\_design }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(sol, title) \{}
+\NormalTok{  M }\OtherTok{\textless{}{-}} \FunctionTok{to\_settings}\NormalTok{(sol)                 }\CommentTok{\# reuse your helper to coerce to numeric matrix}
+\NormalTok{  df }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(M)}
+  \FunctionTok{names}\NormalTok{(df) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"A (whole{-}plot)"}\NormalTok{, }\StringTok{"B"}\NormalTok{, }\StringTok{"C"}\NormalTok{, }\StringTok{"D"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{\#\#\# "}\NormalTok{, title, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{, }\AttributeTok{sep =} \StringTok{""}\NormalTok{)}
+  \FunctionTok{print}\NormalTok{(knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(df, }\AttributeTok{align =} \StringTok{"rrrr"}\NormalTok{))}
+\NormalTok{\}}
+
+\FunctionTok{show\_design}\NormalTok{(designs[[}\DecValTok{1}\NormalTok{]], }\FunctionTok{names}\NormalTok{(designs)[}\DecValTok{1}\NormalTok{])            }\CommentTok{\# e.g., D{-}opt from Pareto}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## 
+## ### D-opt from Pareto
+## 
+## 
+## | A (whole-plot)|  B|  C|  D|
+## |--------------:|--:|--:|--:|
+## |              0| -1|  1|  1|
+## |              0|  1|  1|  0|
+## |              0|  0|  0| -1|
+## |             -1| -1| -1| -1|
+## |             -1|  1|  1| -1|
+## |             -1|  1|  0|  1|
+## |             -1|  1| -1|  1|
+## |             -1| -1|  0|  0|
+## |             -1|  0|  1|  1|
+## |              1|  1|  1|  1|
+## |              1|  1| -1| -1|
+## |              1| -1|  1| -1|
+## |             -1| -1| -1|  1|
+## |             -1|  1| -1| -1|
+## |             -1| -1|  1| -1|
+## |              1| -1|  0|  1|
+## |              1|  1|  1| -1|
+## |              1|  0| -1|  0|
+## |              1|  0|  1|  0|
+## |              1| -1| -1| -1|
+## |              1|  1| -1|  1|
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{show\_design}\NormalTok{(designs[[}\StringTok{"6{-}sym (Utopia)"}\NormalTok{]], }\StringTok{"6{-}sym (Utopia)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## 
+## ### 6-sym (Utopia)
+## 
+## 
+## | A (whole-plot)|  B|  C|  D|
+## |--------------:|--:|--:|--:|
+## |             -1|  0|  0| -1|
+## |             -1|  1|  1|  1|
+## |             -1| -1| -1|  1|
+## |              0| -1|  0|  0|
+## |              0|  0|  1|  0|
+## |              0|  1| -1|  1|
+## |              0| -1|  0|  1|
+## |              0|  0| -1|  0|
+## |              0|  1|  1| -1|
+## |              1|  0|  0| -1|
+## |              1| -1|  1|  0|
+## |              1| -1| -1|  1|
+## |             -1|  1| -1| -1|
+## |             -1|  0|  0|  0|
+## |             -1| -1|  1| -1|
+## |              1| -1|  1| -1|
+## |              1|  1| -1| -1|
+## |              1|  1|  1|  1|
+## |              0|  1|  0|  0|
+## |              0| -1| -1| -1|
+## |              0|  0|  1|  1|
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# (TOPSIS omitted because sel\_topsis is NULL)}
+\end{Highlighting}
+\end{Shaded}
+
+
+\end{document}
